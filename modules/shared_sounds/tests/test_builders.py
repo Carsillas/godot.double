@@ -1,0 +1,79 @@
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+
+spec = importlib.util.spec_from_file_location(
+    "shared_sound_builders", Path(__file__).resolve().parents[1] / "shared_sound_builders.py"
+)
+builders = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builders)
+
+
+class SoundBuilderTests(unittest.TestCase):
+    def test_discovery_and_embedding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "ui").mkdir()
+            (root / "ui" / "panel.wav").write_bytes(b"\x00\x7f\xff")
+            (root / "a.ogg").write_bytes(b"OggS")
+            (root / "ignored.wav.import").write_text("not audio")
+            sources = builders.find_sounds(root)
+            self.assertEqual(
+                [Path(p).relative_to(root).as_posix() for p in sources], ["a.ogg", "ui/panel.wav"]
+            )
+            output = root / "sounds.gen.h"
+            builders.generate_header(output, reversed(sources), root)
+            generated = output.read_text()
+            self.assertIn('embedded_sound_1, 3', generated)
+            self.assertIn('"ui/panel.wav"', generated)
+            self.assertRegex(generated, r"0,\s+127,\s+255")
+            self.assertIn("embedded_sound_count = 2", generated)
+            builders.generate_header(output, sources, root)
+            self.assertEqual(output.read_text(), generated)
+            # Removed files disappear from the generated catalog on the next scan.
+            (root / "a.ogg").unlink()
+            builders.generate_header(output, builders.find_sounds(root), root)
+            self.assertNotIn('"a.ogg"', output.read_text())
+
+    def test_manifest_path_ids(self):
+        from modules.shared_sounds.sound_manifest import sync_manifest
+        import json
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / "original.wav"
+            image.write_bytes(b"test-sound")
+            self.assertEqual(sync_manifest(root)["original.wav"], "original.wav")
+            image.write_bytes(b"replacement-sound")
+            self.assertEqual(sync_manifest(root)["original.wav"], "original.wav")
+            (root / "manifest.gen.json").unlink()
+            self.assertEqual(sync_manifest(root)["original.wav"], "original.wav")
+            manifest = json.loads((root / "manifest.gen.json").read_text())
+            self.assertEqual(manifest, {"assets": [{"id": "original.wav", "path": "original.wav"}]})
+            image.unlink()
+            self.assertEqual(sync_manifest(root), {})
+            self.assertEqual(json.loads((root / "manifest.gen.json").read_text()), {"assets": []})
+
+    def test_empty_catalog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "sounds.gen.h"
+            builders.generate_header(output, [], directory)
+            self.assertIn("{ nullptr, nullptr, nullptr, 0 }", output.read_text())
+            self.assertIn("embedded_sound_count = 0", output.read_text())
+
+    def test_unsafe_names_and_empty_sounds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "sounds.gen.h"
+            (root / "empty.wav").touch()
+            for name in ["comma,name.wav", "colon:name.ogg", "UPPER.WAV", "empty.wav"]:
+                with self.subTest(name=name):
+                    # Test names before reading files so this is portable to Windows.
+                    with self.assertRaises(ValueError):
+                        builders.generate_header(output, [root / name], root)
+
+
+if __name__ == "__main__":
+    unittest.main()

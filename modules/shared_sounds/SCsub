@@ -1,0 +1,24 @@
+#!/usr/bin/env python
+from misc.utility.scons_hints import *
+
+Import("env")
+Import("env_modules")
+
+import shared_sound_builders
+
+env_shared_sounds = env_modules.Clone()
+if env.get("builtin_libogg", False):
+    env_shared_sounds.Prepend(CPPPATH=["#thirdparty/libogg"])
+if env.get("builtin_libvorbis", False):
+    env_shared_sounds.Prepend(CPPPATH=["#thirdparty/libvorbis"])
+env_shared_sounds.add_source_files(env.modules_sources, "*.cpp")
+
+# Scan at configuration time so additions and removals change the dependency list.
+sources = shared_sound_builders.find_sounds(Dir("assets").abspath)
+generated = env_shared_sounds.CommandNoCache(
+    ["embedded_sounds.gen.h", "embedded_sounds.gen.json"],
+    sources,
+    env.Run(shared_sound_builders.make_header),
+)
+
+env_shared_sounds.Depends(generated, ["shared_sound_builders.py", "sound_manifest.py"])

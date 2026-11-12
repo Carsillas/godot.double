@@ -46,6 +46,9 @@ jobs:
       - name: Test shared texture embedding
         run: python -m unittest discover -s modules/shared_textures/tests -p 'test_*.py'
 
+      - name: Test shared sound embedding
+        run: python -m unittest discover -s modules/shared_sounds/tests -p 'test_*.py'
+
       - name: Build editor
         run: scons $SCONS_FLAGS target=editor -j2
 
@@ -71,6 +74,14 @@ jobs:
         run: |
           ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --editor --path modules/shared_textures/tests/picker --quit-after 300 | tee picker-test.log
           python -c "from pathlib import Path; assert 'SharedTexture picker regression: passed' in Path('picker-test.log').read_text()"
+
+      - name: Test shared sound resources
+        run: ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --path modules/shared_sounds/tests/smoke --script test_shared_sound.gd
+
+      - name: Test shared sound picker
+        run: |
+          ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --editor --path modules/shared_sounds/tests/picker --quit-after 300 | tee sound-picker-test.log
+          python -c "from pathlib import Path; assert 'SharedSound picker regression: passed' in Path('sound-picker-test.log').read_text()"
 
       - name: Package editor and export templates
         run: |

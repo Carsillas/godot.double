@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="SharedSound" inherits="AudioStream" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>An audio stream embedded in this engine build.</brief_description>
+	<description>
+		Wraps a WAV, Ogg Vorbis, or MP3 embedded under [code]modules/shared_sounds/assets/[/code]. Use it wherever an [AudioStream] is accepted. The Inspector's Asset picker provides folder browsing, full-path substring search, Clear, and Play/Stop audition controls.
+		Resources with the same path share the loaded stream data. Each playback instance has independent playback state. Streams remain cached until engine shutdown. Missing and empty selections have zero length and cannot instantiate playback; missing paths remain serializable. Existing playbacks retain their original stream if the selection changes.
+		The matching codec module must be enabled. WAV uses the runtime loader defaults, including file-provided loop metadata; project import options do not apply. Games require this fork's export templates.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_available_assets" qualifiers="static">
+			<return type="PackedStringArray" />
+			<description>Returns embedded paths in alphabetical order.</description>
+		</method>
+		<method name="get_asset_id" qualifiers="static">
+			<return type="String" />
+			<param index="0" name="path" type="String" />
+			<description>Returns the supplied path, which is also its ID.</description>
+		</method>
+		<method name="get_asset_path" qualifiers="static">
+			<return type="String" />
+			<param index="0" name="id" type="String" />
+			<description>Returns the supplied ID, which is also its path.</description>
+		</method>
+	</methods>
+	<members>
+		<member name="asset" type="String" setter="set_asset" getter="get_asset" default="&quot;&quot;">Relative audio path including extension, such as [code]examples/confirm.wav[/code]. The Inspector exposes a menu rather than a text field. Set an empty string to clear. Changing this value emits [signal Resource.changed].</member>
+	</members>
+</class>
