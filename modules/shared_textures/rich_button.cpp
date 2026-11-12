@@ -72,13 +72,16 @@ void RichButton::_update_lift() {
 }
 
 void RichButton::_play_sound(SoundEvent p_event) {
-	if (Engine::get_singleton()->is_editor_hint() || !is_inside_tree() || is_disabled() || sounds[p_event].is_null()) {
+	if (Engine::get_singleton()->is_editor_hint() || !is_inside_tree() || is_queued_for_deletion() || is_disabled() || sounds[p_event].is_null()) {
 		return;
 	}
 	if (!players[p_event]) {
 		players[p_event] = memnew(AudioStreamPlayer);
 		players[p_event]->set_max_polyphony(4);
 		add_child(players[p_event], false, INTERNAL_MODE_BACK);
+	}
+	if (!players[p_event]->is_inside_tree()) {
+		return;
 	}
 	if (players[p_event]->get_stream() != sounds[p_event]) {
 		players[p_event]->set_stream(sounds[p_event]);

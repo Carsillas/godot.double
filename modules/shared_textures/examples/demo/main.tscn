@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://lkfqnlu01pm5" path="res://checker.tres" id="1_checker"]
 
+[ext_resource type="AudioStream" path="res://confirm.tres" id="2_confirm"]
+
 [node name="SharedTexturePreview" type="Control" unique_id=794517607]
 layout_mode = 3
 anchors_preset = 15
@@ -87,6 +89,7 @@ autowrap_mode = 3
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 text = "Hover to lift / press to lower"
+button_down_sound = ExtResource("2_confirm")
 
 [node name="ChildLabel" type="Label" parent="Margin/Content/RichButton" unique_id=1071445547]
 layout_mode = 0

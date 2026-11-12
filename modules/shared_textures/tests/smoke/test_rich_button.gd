@@ -112,6 +112,20 @@ func run() -> void:
 			check(child.playing, "Sound event starts playback")
 			child.stop()
 	check(players == 4, "All four sound events played")
+	var embedded := SharedSound.new()
+	embedded.asset = "examples/confirm.wav"
+	button.button_down_sound = embedded
+	await motion(Vector2(140, 120))
+	await click(true)
+	var shared_played := false
+	for child in button.get_children(true):
+		if child is AudioStreamPlayer and child.stream == embedded:
+			shared_played = child.playing
+	check(shared_played, "RichButton plays an embedded SharedSound")
+	await click(false)
+	for child in button.get_children(true):
+		if child is AudioStreamPlayer:
+			child.stop()
 	button.queue_free()
 	await process_frame
 	# Let the audio mixer release stopped overlapping playbacks before shutdown.
