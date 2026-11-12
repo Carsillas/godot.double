@@ -19,6 +19,26 @@ repository root:
 .\bin\godot.windows.editor.double.x86_64.exe --editor --path modules/shared_textures/examples/demo
 ```
 
+## RichButton
+
+`RichButton` inherits the usual Button text, icon, theme, focus, toggle, and input
+behavior. Its Inspector exposes optional mouse-enter, mouse-exit, button-down,
+and button-up AudioStreams, plus a sound bus and volume. Sounds are silent in the
+editor and when disabled. Internal players are created only for assigned sounds.
+
+Hovering lifts its complete rendering (including ordinary canvas children) by one
+local pixel. Pressing, toggling on, disabling, or exiting returns it to rest.
+`hover_lift` changes the distance; zero disables the lift. Button layout and input
+hitboxes stay fixed, and child positions are not rewritten. Top-level canvas
+children do not inherit the effect. This feature reserves Control's visual-only
+offset-transform position, enabled flag, and visual-only setting; do not use those
+same settings for a separate animation. Child controls should use the usual mouse
+filter settings for the input behavior you want (the example label ignores input).
+
+Use normal Button theme styleboxes to style it. A StyleBoxTexture can use a
+SharedTexture, and its current button state is rendered at the appropriate offset.
+The preview scene includes a RichButton and a child label. Run it with F6 to try it.
+
 ## Add an image
 
 1. Copy the image into `modules/shared_textures/assets/`. Subfolders are supported.

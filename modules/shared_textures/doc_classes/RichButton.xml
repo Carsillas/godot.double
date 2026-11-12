@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="RichButton" inherits="Button" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>A button with interaction sounds and a visual hover lift.</brief_description>
+	<description>
+		Behaves like [Button], with optional sounds for mouse entry, mouse exit, press, and release. Sounds play only at runtime and while enabled. Separate internal audio players allow different events to overlap; each supports four simultaneous voices.
+		While hovered, enabled, and released, the button's rendering is raised by [member hover_lift] local pixels. Its theme style, text, icon, and non-top-level canvas descendants move together. Pressed, toggled-on, disabled, and non-hovered buttons return to rest. Layout positions and input hitboxes remain unchanged, preventing hover jitter and preserving container layouts. Top-level canvas children do not inherit the lift.
+		This class manages [member Control.offset_transform_position], enables the offset transform, and uses its visual-only mode. Configure appearance through the usual Button theme styleboxes; [SharedTexture] can supply textures for [StyleBoxTexture]. The editor does not animate the lift or play sounds.
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="hover_lift" type="float" setter="set_hover_lift" getter="get_hover_lift" default="1.0">Hover lift in local pixels. Set to zero to disable.</member>
+		<member name="mouse_enter_sound" type="AudioStream" setter="set_mouse_enter_sound" getter="get_mouse_enter_sound">Optional sound for mouse entry.</member>
+		<member name="mouse_exit_sound" type="AudioStream" setter="set_mouse_exit_sound" getter="get_mouse_exit_sound">Optional sound for mouse exit.</member>
+		<member name="button_down_sound" type="AudioStream" setter="set_button_down_sound" getter="get_button_down_sound">Optional sound for [signal BaseButton.button_down], including keyboard activation.</member>
+		<member name="button_up_sound" type="AudioStream" setter="set_button_up_sound" getter="get_button_up_sound">Optional sound for [signal BaseButton.button_up], including keyboard activation.</member>
+		<member name="sound_bus" type="StringName" setter="set_sound_bus" getter="get_sound_bus" default="&amp;&quot;Master&quot;">Audio bus used by subsequent sound events. An unavailable bus falls back to Master.</member>
+		<member name="sound_volume_db" type="float" setter="set_sound_volume_db" getter="get_sound_volume_db" default="0.0">Volume in decibels for subsequent sound events.</member>
+	</members>
+</class>

@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c4a6mi1o4dq5x"]
 
-[ext_resource type="Texture2D" path="res://checker.tres" id="1_checker"]
+[ext_resource type="Texture2D" uid="uid://lkfqnlu01pm5" path="res://checker.tres" id="1_checker"]
 
-[node name="SharedTexturePreview" type="Control"]
+[node name="SharedTexturePreview" type="Control" unique_id=794517607]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=381946019]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,35 +22,35 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="Content" type="VBoxContainer" parent="Margin"]
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1365915046]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="Margin/Content"]
+[node name="Title" type="Label" parent="Margin/Content" unique_id=61962158]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "SharedTexture preview"
 
-[node name="Description" type="Label" parent="Margin/Content"]
+[node name="Description" type="Label" parent="Margin/Content" unique_id=553732301]
 layout_mode = 2
 text = "This image is embedded in the engine. There is no source image in this project."
 autowrap_mode = 3
 
-[node name="Previews" type="HBoxContainer" parent="Margin/Content"]
+[node name="Previews" type="HBoxContainer" parent="Margin/Content" unique_id=1040538737]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 24
 
-[node name="Scaled" type="VBoxContainer" parent="Margin/Content/Previews"]
+[node name="Scaled" type="VBoxContainer" parent="Margin/Content/Previews" unique_id=338825125]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="Margin/Content/Previews/Scaled"]
+[node name="Label" type="Label" parent="Margin/Content/Previews/Scaled" unique_id=307912036]
 layout_mode = 2
 text = "SCALED / NEAREST FILTER"
 
-[node name="ScaledPreview" type="TextureRect" parent="Margin/Content/Previews/Scaled"]
+[node name="ScaledPreview" type="TextureRect" parent="Margin/Content/Previews/Scaled" unique_id=1173368370]
 texture_filter = 1
 custom_minimum_size = Vector2(240, 240)
 layout_mode = 2
@@ -59,16 +59,16 @@ texture = ExtResource("1_checker")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Tiled" type="VBoxContainer" parent="Margin/Content/Previews"]
+[node name="Tiled" type="VBoxContainer" parent="Margin/Content/Previews" unique_id=613407169]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="Margin/Content/Previews/Tiled"]
+[node name="Label" type="Label" parent="Margin/Content/Previews/Tiled" unique_id=1425932461]
 layout_mode = 2
 text = "TILED / ORIGINAL SIZE"
 
-[node name="TiledPreview" type="TextureRect" parent="Margin/Content/Previews/Tiled"]
+[node name="TiledPreview" type="TextureRect" parent="Margin/Content/Previews/Tiled" unique_id=750149617]
 texture_filter = 1
 custom_minimum_size = Vector2(240, 240)
 layout_mode = 2
@@ -77,7 +77,21 @@ texture = ExtResource("1_checker")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Instructions" type="Label" parent="Margin/Content"]
+[node name="Instructions" type="Label" parent="Margin/Content" unique_id=489449907]
 layout_mode = 2
-text = "In the editor: select a preview node, expand Texture, then open its Asset dropdown.\nAsset folders become submenus. Press F6 to run this scene."
+text = "In the editor: select a preview node, expand Texture, then open its Asset dropdown.
+Asset folders become submenus. Press F6 to run this scene."
 autowrap_mode = 3
+
+[node name="RichButton" type="RichButton" parent="Margin/Content" unique_id=692742159]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Hover to lift / press to lower"
+
+[node name="ChildLabel" type="Label" parent="Margin/Content/RichButton" unique_id=1071445547]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = 120.0
+offset_bottom = 26.0
+text = "Child node"

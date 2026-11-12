@@ -30,6 +30,7 @@
 
 #include "register_types.h"
 
+#include "rich_button.h"
 #include "shared_texture.h"
 
 #include "core/object/class_db.h"
@@ -45,6 +46,7 @@ void initialize_shared_textures_module(ModuleInitializationLevel p_level) {
 #endif
 	if (p_level == MODULE_INITIALIZATION_LEVEL_SCENE) {
 		GDREGISTER_CLASS(SharedTexture);
+		GDREGISTER_CLASS(RichButton);
 	}
 }
 

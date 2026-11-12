@@ -70,6 +70,9 @@ jobs:
       - name: Test shared texture resources
         run: ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --path modules/shared_textures/tests/smoke --script test_shared_texture.gd
 
+      - name: Test RichButton interactions
+        run: ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --path modules/shared_textures/tests/smoke --script test_rich_button.gd
+
       - name: Test shared texture picker
         run: |
           ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --editor --path modules/shared_textures/tests/picker --quit-after 300 | tee picker-test.log

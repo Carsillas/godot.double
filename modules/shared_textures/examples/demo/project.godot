@@ -17,7 +17,7 @@ config/features=PackedStringArray("4.7", "Double Precision", "GL Compatibility")
 [display]
 
 window/size/viewport_width=960
-window/size/viewport_height=600
+window/size/viewport_height=720
 
 [rendering]
 
