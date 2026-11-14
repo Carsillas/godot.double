@@ -3,10 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 spec = importlib.util.spec_from_file_location(
     "shared_sound_builders", Path(__file__).resolve().parents[1] / "shared_sound_builders.py"
 )
+assert spec is not None and spec.loader is not None
 builders = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builders)
 
@@ -20,13 +20,11 @@ class SoundBuilderTests(unittest.TestCase):
             (root / "a.ogg").write_bytes(b"OggS")
             (root / "ignored.wav.import").write_text("not audio")
             sources = builders.find_sounds(root)
-            self.assertEqual(
-                [Path(p).relative_to(root).as_posix() for p in sources], ["a.ogg", "ui/panel.wav"]
-            )
+            self.assertEqual([Path(p).relative_to(root).as_posix() for p in sources], ["a.ogg", "ui/panel.wav"])
             output = root / "sounds.gen.h"
             builders.generate_header(output, reversed(sources), root)
             generated = output.read_text()
-            self.assertIn('embedded_sound_1, 3', generated)
+            self.assertIn("embedded_sound_1, 3", generated)
             self.assertIn('"ui/panel.wav"', generated)
             self.assertRegex(generated, r"0,\s+127,\s+255")
             self.assertIn("embedded_sound_count = 2", generated)
@@ -38,8 +36,9 @@ class SoundBuilderTests(unittest.TestCase):
             self.assertNotIn('"a.ogg"', output.read_text())
 
     def test_manifest_path_ids(self):
-        from modules.shared_sounds.sound_manifest import sync_manifest
         import json
+
+        from modules.shared_sounds.sound_manifest import sync_manifest
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

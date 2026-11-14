@@ -3,10 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 spec = importlib.util.spec_from_file_location(
     "shared_texture_builders", Path(__file__).resolve().parents[1] / "shared_texture_builders.py"
 )
+assert spec is not None and spec.loader is not None
 builders = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builders)
 
@@ -20,13 +20,11 @@ class TextureBuilderTests(unittest.TestCase):
             (root / "a.svg").write_bytes(b"<svg/>")
             (root / "ignored.png.import").write_text("not an image")
             sources = builders.find_textures(root)
-            self.assertEqual(
-                [Path(p).relative_to(root).as_posix() for p in sources], ["a.svg", "ui/panel.png"]
-            )
+            self.assertEqual([Path(p).relative_to(root).as_posix() for p in sources], ["a.svg", "ui/panel.png"])
             output = root / "textures.gen.h"
             builders.generate_header(output, reversed(sources), root)
             generated = output.read_text()
-            self.assertIn('embedded_texture_1, 3', generated)
+            self.assertIn("embedded_texture_1, 3", generated)
             self.assertIn('"ui/panel.png"', generated)
             self.assertRegex(generated, r"0,\s+127,\s+255")
             self.assertIn("embedded_texture_count = 2", generated)
@@ -38,8 +36,9 @@ class TextureBuilderTests(unittest.TestCase):
             self.assertNotIn('"a.svg"', output.read_text())
 
     def test_manifest_path_ids(self):
-        from modules.shared_textures.texture_manifest import sync_manifest
         import json
+
+        from modules.shared_textures.texture_manifest import sync_manifest
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

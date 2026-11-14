@@ -7,7 +7,6 @@ from pathlib import Path
 import methods
 from modules.shared_textures.texture_manifest import sync_manifest
 
-
 EXTENSIONS = {".png", ".svg", ".jpg", ".jpeg", ".webp"}
 
 
@@ -47,7 +46,9 @@ def generate_header(target, source, root, manifest_path=None):
             )
         file.write("inline constexpr EmbeddedTextureEntry embedded_textures[] = {\n")
         for index, (name, data) in enumerate(entries):
-            file.write(f'\t{{ {json.dumps(name)}, {json.dumps(identifiers[name])}, embedded_texture_{index}, {len(data)} }},\n')
+            file.write(
+                f"\t{{ {json.dumps(name)}, {json.dumps(identifiers[name])}, embedded_texture_{index}, {len(data)} }},\n"
+            )
         # A sentinel keeps the array valid even if the asset folder is empty.
         file.write("\t{ nullptr, nullptr, nullptr, 0 },\n};\n")
         file.write(f"inline constexpr int embedded_texture_count = {len(entries)};\n")

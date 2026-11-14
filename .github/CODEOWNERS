@@ -523,3 +523,8 @@
 
 /thirdparty/                                  @godotengine/buildsystem
 /thirdparty/jolt_physics/                     @godotengine/buildsystem @godotengine/jolt-physics
+
+# Possessions fork modules
+
+/modules/shared_sounds/                       @Carsillas
+/modules/shared_textures/                     @Carsillas

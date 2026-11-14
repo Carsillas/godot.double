@@ -7,7 +7,6 @@ from pathlib import Path
 import methods
 from modules.shared_sounds.sound_manifest import sync_manifest
 
-
 EXTENSIONS = {".wav", ".ogg", ".mp3"}
 
 
@@ -47,7 +46,9 @@ def generate_header(target, source, root, manifest_path=None):
             )
         file.write("inline constexpr EmbeddedSoundEntry embedded_sounds[] = {\n")
         for index, (name, data) in enumerate(entries):
-            file.write(f'\t{{ {json.dumps(name)}, {json.dumps(identifiers[name])}, embedded_sound_{index}, {len(data)} }},\n')
+            file.write(
+                f"\t{{ {json.dumps(name)}, {json.dumps(identifiers[name])}, embedded_sound_{index}, {len(data)} }},\n"
+            )
         # A sentinel keeps the array valid even if the asset folder is empty.
         file.write("\t{ nullptr, nullptr, nullptr, 0 },\n};\n")
         file.write(f"inline constexpr int embedded_sound_count = {len(entries)};\n")

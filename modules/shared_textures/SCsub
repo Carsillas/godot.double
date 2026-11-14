@@ -4,8 +4,8 @@ from misc.utility.scons_hints import *
 Import("env")
 Import("env_modules")
 
-import shared_texture_builders
 import possessions_theme_builders
+import shared_texture_builders
 
 env_shared_textures = env_modules.Clone()
 env_shared_textures.add_source_files(env.modules_sources, "*.cpp")
