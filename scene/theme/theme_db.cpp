@@ -46,6 +46,11 @@
 #include "servers/rendering/rendering_server.h"
 #include "servers/text/text_server.h"
 
+#include "modules/modules_enabled.gen.h"
+#ifdef MODULE_SHARED_TEXTURES_ENABLED
+#include "modules/shared_textures/possessions_theme.h"
+#endif
+
 // Default engine theme creation and configuration.
 
 void ThemeDB::initialize_theme() {
@@ -89,6 +94,9 @@ void ThemeDB::initialize_theme() {
 
 	if (RenderingServer::get_singleton()) {
 		make_default_theme(default_theme_scale, project_font, font_subpixel_positioning, font_hinting, font_antialiasing, font_msdf, font_generate_mipmaps);
+#ifdef MODULE_SHARED_TEXTURES_ENABLED
+		apply_possessions_theme(get_default_theme());
+#endif
 	}
 
 	_init_default_theme_context();

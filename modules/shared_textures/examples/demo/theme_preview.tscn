@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://b06e6jof8cck3"]
+
+[ext_resource type="AudioStream" path="res://confirm.tres" id="1_sound"]
+
+[sub_resource type="SharedTexture" id="SharedTexture_3sxqi"]
+asset = "examples/checker.svg"
+
+[sub_resource type="SharedTexture" id="SharedTexture_ivxmm"]
+asset = "button/close.png"
+
+[node name="DefaultThemePreview" type="PanelContainer" unique_id=660036667]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1062726122]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="Controls" type="VBoxContainer" parent="Margin" unique_id=481684293]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Controls" unique_id=626436095]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Possessions default UI"
+
+[node name="Description" type="Label" parent="Margin/Controls" unique_id=861293218]
+layout_mode = 2
+text = "No Theme resource is assigned. Textures come from the engine; fonts remain standard Godot fonts."
+autowrap_mode = 3
+
+[node name="LineEdit" type="LineEdit" parent="Margin/Controls" unique_id=436146973]
+layout_mode = 2
+placeholder_text = "Type here to test the default LineEdit style"
+
+[node name="SliderLabel" type="Label" parent="Margin/Controls" unique_id=1365235357]
+layout_mode = 2
+text = "Slider and scroll bars"
+
+[node name="HSlider" type="HSlider" parent="Margin/Controls" unique_id=50100798]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 50.0
+
+[node name="HScrollBar" type="HScrollBar" parent="Margin/Controls" unique_id=1652451654]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+page = 20.0
+value = 25.0
+
+[node name="PanelRow" type="FramedMarginContainer" parent="Margin/Controls" unique_id=1243362789]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Margin/Controls/PanelRow" unique_id=1464049915]
+layout_mode = 2
+
+[node name="Apply" type="Button" parent="Margin/Controls/PanelRow/Control" unique_id=1474619857]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 0
+offset_right = 828.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+text = "Apply"
+
+[node name="TextureRect" type="TextureRect" parent="Margin/Controls/PanelRow/Control" unique_id=1119088055]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 78.0
+offset_right = 100.0
+offset_bottom = 110.0
+texture = SubResource("SharedTexture_3sxqi")
+
+[node name="RichButton" type="RichButton" parent="Margin/Controls" unique_id=989999178]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "RichButton: skill-tree button styles with hover lift"
+button_down_sound = ExtResource("1_sound")
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Controls" unique_id=2086339096]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Reset" type="Button" parent="Margin/Controls/Actions" unique_id=975923586]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset"
+icon = SubResource("SharedTexture_ivxmm")
+
+[node name="Apply" type="Button" parent="Margin/Controls/Actions" unique_id=1565190582]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Apply"
+
+[node name="Close" type="RichButton" parent="Margin/Controls/Actions" unique_id=1278352327]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"rich_close"

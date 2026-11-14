@@ -73,6 +73,12 @@ jobs:
       - name: Test RichButton interactions
         run: ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --path modules/shared_textures/tests/smoke --script test_rich_button.gd
 
+      - name: Test framed margin container
+        run: ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --path modules/shared_textures/tests/smoke --script test_framed_margin.gd
+
+      - name: Test Possessions default UI theme
+        run: ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --path modules/shared_textures/tests/smoke --script test_possessions_theme.gd
+
       - name: Test shared texture picker
         run: |
           ./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --editor --path modules/shared_textures/tests/picker --quit-after 300 | tee picker-test.log

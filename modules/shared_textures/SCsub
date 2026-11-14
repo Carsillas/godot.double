@@ -5,6 +5,7 @@ Import("env")
 Import("env_modules")
 
 import shared_texture_builders
+import possessions_theme_builders
 
 env_shared_textures = env_modules.Clone()
 env_shared_textures.add_source_files(env.modules_sources, "*.cpp")
@@ -18,3 +19,10 @@ generated = env_shared_textures.CommandNoCache(
 )
 
 env_shared_textures.Depends(generated, ["shared_texture_builders.py", "texture_manifest.py"])
+
+theme_header = env_shared_textures.CommandNoCache(
+    "possessions_theme.gen.h",
+    ["theme/PossessionsTheme.tres"],
+    env.Run(possessions_theme_builders.make_header),
+)
+env_shared_textures.Depends(theme_header, "possessions_theme_builders.py")

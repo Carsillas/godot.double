@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlodummx15okl"
-path="res://.godot/imported/tab_selected.png-2c388713053616534a0236fe70f60a81.ctex"
+uid="uid://cngjx5rsbdatf"
+path="res://.godot/imported/slider_fg.png-c188f88f655e33d490adb01ed367e87c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Textures/Controls/TabBar/tab_selected.png"
-dest_files=["res://.godot/imported/tab_selected.png-2c388713053616534a0236fe70f60a81.ctex"]
+source_file="res://Resources/Textures/Controls/slider/slider_fg.png"
+dest_files=["res://.godot/imported/slider_fg.png-c188f88f655e33d490adb01ed367e87c.ctex"]
 
 [params]
 

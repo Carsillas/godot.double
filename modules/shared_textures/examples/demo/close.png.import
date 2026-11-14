@@ -2,22 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://10mnlt3vt76j"
-path="res://.godot/imported/grabber.png-7ed1d5b44f9f1abc4ad3ec26c6ba9fd8.ctex"
+uid="uid://c27ko0jddqgxd"
+path="res://.godot/imported/close.png-c89f9f6cbace982cd5953d12c11f6715.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Textures/Controls/Slider/grabber.png"
-dest_files=["res://.godot/imported/grabber.png-7ed1d5b44f9f1abc4ad3ec26c6ba9fd8.ctex"]
+source_file="res://close.png"
+dest_files=["res://.godot/imported/close.png-c89f9f6cbace982cd5953d12c11f6715.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
@@ -25,6 +27,10 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dra5d7ukywwjo"
-path="res://.godot/imported/background.png-a69d7cb2d9f01c613d0434bca0afc308.ctex"
+uid="uid://cvv7hleqpvkvk"
+path="res://.godot/imported/grabber.png-159f07b15a750cfcb615bc070482bc36.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Textures/Controls/LineEdit/background.png"
-dest_files=["res://.godot/imported/background.png-a69d7cb2d9f01c613d0434bca0afc308.ctex"]
+source_file="res://Resources/Textures/Controls/scroll_bar/grabber.png"
+dest_files=["res://.godot/imported/grabber.png-159f07b15a750cfcb615bc070482bc36.ctex"]
 
 [params]
 

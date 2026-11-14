@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="FramedMarginContainer" inherits="MarginContainer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>A margin container with a nine-patch alpha mask and foreground frame.</brief_description>
+	<description>
+		Lays out authored children like [MarginContainer]. A render-only canvas layer masks their rendering using [theme_item mask], while [theme_item frame] draws over the masked content. Children remain direct scene-tree children: paths, ownership, layout positions, and saved scenes require no internal content wrapper.
+		Both styles are independent [StyleBoxTexture] resources. Assign a texture to each, including [SharedTexture], and configure texture margins, region, stretch modes, and center drawing inside each resource. The built-in theme supplies shared frame and mask textures with eight-pixel patch margins and eight-pixel content margins. Configure these through Theme Overrides or a Theme resource. Both default styles have center drawing enabled. Layout margins are the usual MarginContainer theme constants; style content margins do not lay out the children.
+		Without a mask texture, children render unmasked. Without a frame texture, no frame draws. Mask transparency affects rendering only, not input hit testing. Top-level canvas items and separate CanvasLayers bypass inherited masking. Existing CanvasGroup restrictions apply: nested texture clipping groups are unsupported. Use ordinary child Z ordering for content that should remain beneath the frame.
+	</description>
+	<tutorials>
+	</tutorials>
+	<theme_items>
+		<theme_item name="background_color" data_type="color" type="Color" default="Color(0.847059, 0.639216, 0.52549, 0.34902)">Background fill drawn behind children and clipped by the mask. Set its alpha to zero to disable the fill. The frame draws over the background and children.</theme_item>
+        <theme_item name="frame" data_type="style" type="StyleBox">Foreground frame. The default StyleBoxTexture has center drawing enabled.</theme_item>
+        <theme_item name="mask" data_type="style" type="StyleBox">Alpha mask for canvas descendants. Override with StyleBoxEmpty to disable masking. An unselected texture also disables masking.</theme_item>
+    </theme_items>
+</class>

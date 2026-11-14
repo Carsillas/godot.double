@@ -4,6 +4,10 @@
 engine fork. It works with `TextureRect`, `Sprite2D`, `StyleBoxTexture`, materials,
 and other properties accepting a `Texture2D`. It does not change the editor theme.
 
+SharedTexture follows Godot's normal filtering rules: canvas nodes inherit or
+specify their texture filter, and 3D materials control their own sampling. No
+mipmaps are generated.
+
 ## Try the preview project
 
 With a compiled editor from this branch, open
@@ -18,6 +22,92 @@ repository root:
 ```powershell
 .\bin\godot.windows.editor.double.x86_64.exe --editor --path modules/shared_textures/examples/demo
 ```
+
+## Default game UI theme
+
+The fork uses the styles from `theme/PossessionsTheme.tres` as its default game
+theme. This build input was copied from the game's theme with all font resources
+and font assignments removed. No game font is included in the engine. Standard
+Godot fonts remain in use; games can supply fonts through their own theme or
+`gui/theme/custom_font` project setting.
+
+The theme's image dependencies are embedded through SharedTexture under `assets/`.
+Button normal, hovered, and pressed styles use the skill-tree Reset/Apply textures
+under `assets/button/`, with the same eight-pixel nine-slice margins. RichButton
+inherits these styles. Disabled and focus styles retain the engine defaults.
+Its styleboxes, colors, font sizes, and margins are compiled into native resources
+before the module builds. Unspecified controls keep their standard Godot styles.
+Project themes and per-control overrides retain their normal precedence. The
+editor uses its own theme with the normal engine fallback; edited game scenes
+and running games use the Possessions defaults. The project manager is unchanged.
+
+Open `examples/demo/theme_preview.tscn` in the fork editor and press F6 to see the
+controls without assigning any Theme resource. To change the built-in styles,
+edit `theme/PossessionsTheme.tres` and rebuild the editor and export templates.
+The theme compiler supports the texture styleboxes and literal values used by
+this theme, and rejects unsupported resource types, including fonts.
+
+## FramedMarginContainer
+
+Use `FramedMarginContainer` to combine a margin container, nine-patch frame, and
+alpha mask. Add content as normal direct children. Its `frame` and `mask` theme
+styleboxes default to the shared `framed_margin_container/frame.png` and `mask.png`
+images, with eight-pixel patch margins on every side. Content padding also defaults
+to eight pixels. Both the frame and mask have center drawing enabled.
+
+Customize them in **Theme Overrides > Styles > frame / mask**, or in a Theme
+resource, using StyleBoxTexture for independent textures, regions, patch margins,
+and stretch modes. StyleBoxEmpty disables either layer. No per-node frame or
+mask resource properties are needed.
+
+The inherited MarginContainer theme constants still determine content layout.
+They are independent of nine-patch margins. The mask clips rendering only, and
+the frame draws in the foreground. An empty mask style disables masking; an empty frame style removes the border. No scene-tree content wrapper or reparenting is
+needed, so existing paths and scene ownership remain normal.
+
+Godot's canvas-group restrictions still apply: nested texture masks/CanvasGroups
+are unsupported, and top-level canvas items or separate CanvasLayers bypass the
+mask. Input hit testing remains rectangular. Keep normal child Z ordering when
+content must remain below the frame.
+
+Open `examples/demo/framed_preview.tscn` and press F6 for a scrollable preview
+using the skill-tree frame and mask images. The headless layout/serialization
+regression is `tests/smoke/test_framed_margin.gd`; the GPU pixel regression is
+`tests/smoke/test_framed_margin_render.gd` (run without `--headless`).
+
+### CanvasItem integration
+
+This feature adds the protected C++ hook `CanvasItem::_get_children_canvas_item()`
+and uses it in `CanvasItem::_enter_canvas()` when attaching a child to its rendering
+parent. The default returns `get_canvas_item()`, preserving the upstream behavior
+for classes that do not override it. It is not a script-facing API.
+
+FramedMarginContainer returns its internal mask canvas instead. Its rendering
+hierarchy is:
+
+```text
+Container canvas ? draws the foreground frame
+??? Mask canvas ? clips background and content; drawn behind the container
+    ??? Background canvas
+    ??? Authored children's canvases
+```
+
+The scene tree still has authored children directly under FramedMarginContainer.
+Their node paths, ownership, and MarginContainer layout require no wrapper node.
+The render-only canvases are owned and freed by the container.
+
+Using the container's inherited Clip Children property would use the container's
+own drawing commands as the clipping shape. `_draw()` records commands on that
+same canvas item; drawing the frame last does not schedule it after the children.
+Separating the mask and foreground frame into distinct canvas items keeps the
+frame outside the mask.
+
+The hook is queried when children enter the canvas, not on every draw. Overrides
+must supply a stable, valid RID with an identity transform beneath the container's
+canvas, and account for rendering inheritance, including materials, on the inserted
+item. Changing the returned RID does not automatically reattach existing children.
+Top-level canvas items and separate CanvasLayers retain their usual independent
+attachment behavior.
 
 ## RichButton
 
@@ -137,3 +227,19 @@ activation of Clear, then exits automatically:
 ```sh
 bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --editor --path modules/shared_textures/tests/picker --quit-after 300
 ```
+
+Filtering has a GPU pixel regression verifying that TextureRect, StyleBoxTexture,
+and raw polygon draws honor both linear and nearest node settings.
+Run this without `--headless`, using Compatibility or Forward+:
+
+```sh
+bin/godot.windows.editor.double.x86_64.mono.console.exe --rendering-method gl_compatibility --path modules/shared_textures/tests/smoke --script test_shared_texture_filter.gd
+```
+
+## ItemIconDisplay
+
+`ItemIconDisplay` is a native Control for item icons and stack counts. Set `texture` (including SharedTexture) and `count` in the Inspector or from C#/GDScript. Counts appear only above one. The icon fits the control while preserving its aspect ratio.
+
+Theme items configure minimum icon size, count offsets, and the count font/color/outline, and an optional `icon_background` StyleBox. The default icon minimum is 40 pixels, with a 20-pixel count font and 5-pixel outline. Fonts remain game/theme resources. The internal TextureRect and count Label are hidden from the normal scene tree, and mouse input passes through to enclosing controls.
+
+Open `examples/demo/item_icon_preview.tscn` to try the native properties and theme overrides. Inventory logic and the existing game's C# factories remain separate.

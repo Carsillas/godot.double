@@ -26,6 +26,16 @@ func find_node(node: Node, predicate: Callable) -> Node:
 
 func run() -> void:
 	await get_tree().process_frame
+	check(EditorInterface.get_base_control().get_theme_stylebox("normal", "LineEdit") is StyleBoxFlat, "Editor UI retains its own styles")
+	check(EditorInterface.get_base_control().get_theme_stylebox("normal", "Button") is StyleBoxFlat, "Editor buttons retain their own styles")
+	check(ThemeDB.get_default_theme().get_stylebox("normal", "LineEdit") is StyleBoxTexture, "Game default theme uses the imported styles")
+	for control in [Button.new(), RichButton.new(), Label.new()]:
+		for property in control.get_property_list():
+			if property.name == "theme_type_variation":
+				var suggestions := str(property.hint_string).split(",")
+				check(suggestions.has("close") == (control is Button and not control is RichButton), "Close is suggested for Button")
+				check(suggestions.has("rich_close") == (control is RichButton), "Rich close is suggested for RichButton")
+		control.free()
 	var texture := SharedTexture.new()
 	texture.asset = "examples/checker.svg"
 	EditorInterface.edit_resource(texture)

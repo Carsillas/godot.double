@@ -266,7 +266,8 @@ void CanvasItem::_enter_canvas() {
 
 	if (parent_item) {
 		canvas_layer = parent_item->canvas_layer;
-		RenderingServer::get_singleton()->canvas_item_set_parent(canvas_item, parent_item->get_canvas_item());
+		// Composite controls may insert a render-only parent without changing the scene tree.
+		RenderingServer::get_singleton()->canvas_item_set_parent(canvas_item, parent_item->_get_children_canvas_item());
 		RenderingServer::get_singleton()->canvas_item_set_visibility_layer(canvas_item, visibility_layer);
 	} else {
 		Node *n = this;

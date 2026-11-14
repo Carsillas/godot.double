@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ItemIconDisplay" inherits="Control" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Displays an item texture with an optional stack count.</brief_description>
+	<description>
+		A composite control with internal TextureRect and count Label children. Set [member texture] and [member count] directly in the Inspector or from scripts. No exported child references are required. Internal children are implementation details and are recreated when loading a scene.
+		The texture fits the available rectangle while preserving its aspect ratio. The count stays at the physical bottom-right of the icon area. Positive count offsets move it left and up. The theme controls minimum icon size, count font, outline, color, and an optional icon background; texture resolution and count width do not increase minimum size. Long counts are clipped to the icon width.
+		Mouse filtering defaults to [constant Control.MOUSE_FILTER_IGNORE] so enclosing slots and buttons can receive input. Item lookup, inventory behavior, dragging, and selection belong to the surrounding game code. Game fonts can be supplied through themes without embedding them in the engine.
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="texture" type="Texture2D" setter="set_texture" getter="get_texture" default="null">Texture displayed in the icon area. Accepts any Texture2D, including SharedTexture. Its aspect ratio is preserved.</member>
+		<member name="count" type="int" setter="set_count" getter="get_count" default="1">Item count. Values greater than one appear over the bottom-right corner of the icon. Zero and one hide the count without hiding the icon. Negative values are rejected.</member>
+	</members>
+	<theme_items>
+		<theme_item name="icon_size" data_type="constant" type="int" default="40">Minimum width and height of the control.</theme_item>
+		<theme_item name="count_offset_x" data_type="constant" type="int" default="0">Horizontal count inset; positive values move left.</theme_item>
+		<theme_item name="count_offset_y" data_type="constant" type="int" default="0">Vertical count inset; positive values move up.</theme_item>
+		<theme_item name="count_outline_size" data_type="constant" type="int" default="5">Count outline thickness.</theme_item>
+		<theme_item name="count_font_size" data_type="font_size" type="int" default="20">Count font size.</theme_item>
+		<theme_item name="count_font" data_type="font" type="Font">Count font. Defaults to the theme fallback font.</theme_item>
+		<theme_item name="count_color" data_type="color" type="Color" default="Color(1, 1, 1, 1)">Count color.</theme_item>
+		<theme_item name="count_outline_color" data_type="color" type="Color" default="Color(0, 0, 0, 1)">Count outline color.</theme_item>
+		<theme_item name="icon_background" data_type="style" type="StyleBox">Optional background behind the icon area. Defaults to StyleBoxEmpty. A StyleBoxTexture can use a SharedTexture and nine-patch margins.</theme_item>
+	</theme_items>
+</class>

@@ -182,6 +182,18 @@ private:
 	const StringName *_instance_shader_parameter_get_remap(const StringName &p_name) const;
 
 protected:
+	// Native extension point for a child's RenderingServer canvas parent. The default
+	// preserves the normal rendering hierarchy. FramedMarginContainer overrides this
+	// to insert an alpha-mask canvas beneath its foreground frame, while keeping
+	// authored children directly parented to the container in the scene tree.
+	// Clip Children uses this item's drawing as its mask; adding frame commands to
+	// the same item would include them in that mask, not draw them after children.
+	// Overrides must return a valid canvas item when children enter the canvas, keep
+	// it alive while attached, and use an identity transform beneath this item's RID
+	// to preserve scene-tree transform calculations. Rendering inheritance (including
+	// materials) must be accounted for on the inserted canvas item. This hook is
+	// queried on canvas entry; changing its result does not reattach existing children.
+	virtual RID _get_children_canvas_item() const { return get_canvas_item(); }
 	bool _set(const StringName &p_name, const Variant &p_value);
 	bool _get(const StringName &p_name, Variant &r_ret) const;
 	void _get_property_list(List<PropertyInfo> *p_list) const;

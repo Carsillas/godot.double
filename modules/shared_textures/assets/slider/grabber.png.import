@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7fyaqgqy4cgy"
-path="res://.godot/imported/panel.png-a3d05a735d2b89be2d2c64c45dcaf541.ctex"
+uid="uid://10mnlt3vt76j"
+path="res://.godot/imported/grabber.png-7ed1d5b44f9f1abc4ad3ec26c6ba9fd8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Textures/Controls/Panel/panel.png"
-dest_files=["res://.godot/imported/panel.png-a3d05a735d2b89be2d2c64c45dcaf541.ctex"]
+source_file="res://Resources/Textures/Controls/slider/grabber.png"
+dest_files=["res://.godot/imported/grabber.png-7ed1d5b44f9f1abc4ad3ec26c6ba9fd8.ctex"]
 
 [params]
 

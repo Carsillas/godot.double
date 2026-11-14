@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duwqrs8b8g3lx"
-path="res://.godot/imported/slider_bg.png-97ab6a60354a9464c741eb575b76b873.ctex"
+uid="uid://c7fyaqgqy4cgy"
+path="res://.godot/imported/panel.png-a3d05a735d2b89be2d2c64c45dcaf541.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Textures/Controls/Slider/slider_bg.png"
-dest_files=["res://.godot/imported/slider_bg.png-97ab6a60354a9464c741eb575b76b873.ctex"]
+source_file="res://Resources/Textures/Controls/panel/panel.png"
+dest_files=["res://.godot/imported/panel.png-a3d05a735d2b89be2d2c64c45dcaf541.ctex"]
 
 [params]
 

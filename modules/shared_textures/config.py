@@ -7,7 +7,7 @@ def configure(env):
 
 
 def get_doc_classes():
-    return ["SharedTexture", "RichButton"]
+    return ["SharedTexture", "RichButton", "FramedMarginContainer", "ItemIconDisplay"]
 
 
 def get_doc_path():

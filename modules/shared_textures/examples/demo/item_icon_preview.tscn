@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cdn2q6k0qsf18"]
+
+[sub_resource type="SharedTexture" id="Checker"]
+asset = "examples/checker.svg"
+
+[sub_resource type="SharedTexture" id="SharedTexture_3g7pp"]
+asset = "line_edit/background.png"
+
+[node name="ItemIconPreview" type="MarginContainer" unique_id=16502025]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Examples" type="VBoxContainer" parent="." unique_id=1175682714]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Examples" unique_id=208718052]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Native ItemIconDisplay"
+
+[node name="Description" type="Label" parent="Examples" unique_id=4589068]
+layout_mode = 2
+text = "Select a display to edit its texture, count, text, and theme overrides."
+
+[node name="IconOnly" type="ItemIconDisplay" parent="Examples" unique_id=655761818]
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("Checker")
+
+[node name="Stacked" type="ItemIconDisplay" parent="Examples" unique_id=441876565]
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("SharedTexture_3g7pp")
+count = 25
+
+[node name="Themed" type="ItemIconDisplay" parent="Examples" unique_id=1123027114]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/count_color = Color(1, 0.8, 0.2, 1)
+theme_override_constants/icon_size = 72
+theme_override_constants/count_offset_x = 4
+theme_override_constants/count_offset_y = 4
+texture = SubResource("Checker")
+count = 999

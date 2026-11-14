@@ -30,6 +30,8 @@
 
 #include "register_types.h"
 
+#include "framed_margin_container.h"
+#include "item_icon_display.h"
 #include "rich_button.h"
 #include "shared_texture.h"
 
@@ -47,6 +49,8 @@ void initialize_shared_textures_module(ModuleInitializationLevel p_level) {
 	if (p_level == MODULE_INITIALIZATION_LEVEL_SCENE) {
 		GDREGISTER_CLASS(SharedTexture);
 		GDREGISTER_CLASS(RichButton);
+		GDREGISTER_CLASS(FramedMarginContainer);
+		GDREGISTER_CLASS(ItemIconDisplay);
 	}
 }
 
