@@ -5,6 +5,7 @@ import os.path
 import shlex
 import subprocess
 from dataclasses import dataclass
+from datetime import datetime, timezone
 
 
 def find_dotnet_cli():
@@ -259,7 +260,7 @@ def write_file_if_different(path, content):
         f.write(content)
 
 
-def generate_sdk_package_versions():
+def generate_sdk_package_versions(package_version="", precision="single"):
     # I can't believe importing files in Python is so convoluted when not
     # following the golden standard for packages/modules.
     import os
@@ -311,6 +312,19 @@ def generate_sdk_package_versions():
         godotsharp_version_str += f"-{godotsharp_version_status}"
         godot_dotnet_version_str += f"-{godot_dotnet_version_status}"
 
+    # Fork packages have their own IDs and immutable versions. A CI run/retry or
+    # local build gets a distinct version unless the caller explicitly supplies one.
+    if not package_version:
+        build_id = os.environ.get("GITHUB_RUN_ID")
+        if build_id:
+            build_id += "." + os.environ.get("GITHUB_RUN_ATTEMPT", "1")
+        else:
+            build_id = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
+        package_version = "{major}.{minor}.{patch}-possessions.{precision}.{build_id}".format(
+            **version_info, precision=precision, build_id=build_id
+        )
+    godotsharp_version_str = package_version
+
     import version
 
     version_defines = (
@@ -330,6 +344,7 @@ def generate_sdk_package_versions():
     <PackageVersion_Godot_NET_Sdk>{godotsharp_version_str}</PackageVersion_Godot_NET_Sdk>
     <PackageVersion_Godot_SourceGenerators>{godotsharp_version_str}</PackageVersion_Godot_SourceGenerators>
     <PackageVersion_GodotDotNet>{godot_dotnet_version_str}</PackageVersion_GodotDotNet>
+    <GodotPackageFloat64>{str(precision == "double").lower()}</GodotPackageFloat64>
     <_GodotVersionConstants>{";".join(version_defines)}</_GodotVersionConstants>
   </PropertyGroup>
 </Project>
@@ -364,10 +379,19 @@ def generate_sdk_package_versions():
 
 
 def build_all(
-    msbuild_tool, module_dir, output_dir, godot_platform, dev_debug, push_nupkgs_local, precision, no_deprecated, werror
+    msbuild_tool,
+    module_dir,
+    output_dir,
+    godot_platform,
+    dev_debug,
+    push_nupkgs_local,
+    precision,
+    no_deprecated,
+    werror,
+    package_version="",
 ):
     # Generate SdkPackageVersions.props and VersionDocsUrl constant
-    generate_sdk_package_versions()
+    generate_sdk_package_versions(package_version, precision)
 
     # Godot API
     exit_code = build_godot_api(
@@ -429,6 +453,11 @@ def main():
         default=False,
         help="Build GodotSharp without using deprecated features. This is required, if the engine was built with 'deprecated=no'.",
     )
+    parser.add_argument(
+        "--package-version",
+        default="",
+        help="Override the fork NuGet package version (default: unique CI run or local timestamp)",
+    )
     parser.add_argument("--werror", action="store_true", default=False, help="Treat compiler warnings as errors.")
 
     args = parser.parse_args()
@@ -456,6 +485,7 @@ def main():
         args.precision,
         args.no_deprecated,
         args.werror,
+        args.package_version,
     )
     sys.exit(exit_code)
 

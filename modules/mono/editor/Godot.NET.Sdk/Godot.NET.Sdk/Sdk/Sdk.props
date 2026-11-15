@@ -81,7 +81,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <GodotFloat64 Condition=" '$(GodotFloat64)' == '' ">false</GodotFloat64>
+    <GodotFloat64 Condition=" '$(GodotFloat64)' == '' ">$(GodotPackageFloat64)</GodotFloat64>
   </PropertyGroup>
 
   <!-- Godot DefineConstants. -->

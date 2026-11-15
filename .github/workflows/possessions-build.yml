@@ -58,6 +58,9 @@ jobs:
       - name: Build matching managed assemblies and packages
         run: python modules/mono/build_scripts/build_assemblies.py --precision=double --godot-platform=windows --godot-output-dir=bin
 
+      - name: Validate fork NuGet packages and C# bindings
+        run: python modules/mono/tests/test_fork_packages.py --godot-output-dir bin --godot-binary bin/godot.windows.editor.double.x86_64.mono.console.exe
+
       - name: Build debug export template
         run: scons $SCONS_FLAGS target=template_debug -j2
 
