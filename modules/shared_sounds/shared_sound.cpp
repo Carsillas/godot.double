@@ -34,7 +34,7 @@
 
 #include "core/object/class_db.h"
 #include "core/os/mutex.h"
-#include "scene/resources/audio_stream_wav.h"
+#include "scene/resources/audio/audio_stream_wav.h"
 
 #include "modules/modules_enabled.gen.h"
 #ifdef MODULE_MP3_ENABLED
@@ -128,9 +128,6 @@ void SharedSound::clear_cache() {
 
 Ref<AudioStreamPlayback> SharedSound::instantiate_playback() {
 	return stream.is_valid() ? stream->instantiate_playback() : Ref<AudioStreamPlayback>();
-}
-String SharedSound::get_stream_name() const {
-	return asset.get_file();
 }
 double SharedSound::get_length() const {
 	return stream.is_valid() ? stream->get_length() : 0;

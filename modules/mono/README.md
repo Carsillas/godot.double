@@ -63,7 +63,7 @@ C# namespaces remain unchanged. The editor creates and upgrades game projects to
 use the fork SDK.
 
 `build_assemblies.py` gives each build a unique package version such as
-`4.7.2-possessions.double.<run-id>.<attempt>` in GitHub Actions, or a UTC timestamp
+`4.8.0-possessions.double.<run-id>.<attempt>` in GitHub Actions, or a UTC timestamp
 for local builds. `--package-version` can set an explicit immutable version.
 All four packages use the same version. The SDK defaults `GodotFloat64` to the
 precision used when building those packages.

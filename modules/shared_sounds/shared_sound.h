@@ -30,7 +30,7 @@
 
 #pragma once
 
-#include "servers/audio/audio_stream.h"
+#include "scene/resources/audio/audio_stream.h"
 
 class SharedSound : public AudioStream {
 	GDCLASS(SharedSound, AudioStream);
@@ -50,7 +50,6 @@ public:
 	static void clear_cache();
 
 	Ref<AudioStreamPlayback> instantiate_playback() override;
-	String get_stream_name() const override;
 	double get_length() const override;
 	bool is_monophonic() const override;
 	double get_bpm() const override;
