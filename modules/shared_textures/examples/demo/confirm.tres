@@ -1,5 +1,0 @@
-[gd_resource type="SharedSound" format=3]
-
-[resource]
-resource_name = "Embedded confirmation"
-asset = "examples/confirm.wav"

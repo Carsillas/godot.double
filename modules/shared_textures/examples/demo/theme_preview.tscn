@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://b06e6jof8cck3"]
 
-[ext_resource type="AudioStream" path="res://confirm.tres" id="1_sound"]
-
 [sub_resource type="SharedTexture" id="SharedTexture_3sxqi"]
 asset = "examples/checker.svg"
 
@@ -82,7 +80,6 @@ texture = SubResource("SharedTexture_3sxqi")
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "RichButton: skill-tree button styles with hover lift"
-button_down_sound = ExtResource("1_sound")
 
 [node name="Actions" type="HBoxContainer" parent="Margin/Controls" unique_id=2086339096]
 layout_mode = 2

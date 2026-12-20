@@ -31,52 +31,32 @@
 #pragma once
 
 #include "scene/gui/button.h"
-#include "servers/audio/audio_stream.h"
-
-class AudioStreamPlayer;
 
 class RichButton : public Button {
 	GDCLASS(RichButton, Button);
 
-	enum SoundEvent { MOUSE_ENTER,
-		MOUSE_EXIT,
-		BUTTON_DOWN,
-		BUTTON_UP,
-		SOUND_COUNT };
-	Ref<AudioStream> sounds[SOUND_COUNT];
-	AudioStreamPlayer *players[SOUND_COUNT] = {};
-	StringName sound_bus = "Master";
-	float sound_volume_db = 0;
 	bool mouse_inside = false;
 	bool held = false;
 	float hover_lift = 1;
+	float content_offset = 0;
+	RID content_canvas;
 
 	void _mouse_entered();
 	void _mouse_exited();
 	void _button_down();
 	void _button_up();
 	void _update_lift();
-	void _play_sound(SoundEvent p_event);
+	void _set_content_offset(float p_offset);
 
 protected:
 	static void _bind_methods();
 	void _notification(int p_what);
+	RID _get_children_canvas_item() const override;
 
 public:
-	void set_mouse_enter_sound(const Ref<AudioStream> &p_stream);
-	Ref<AudioStream> get_mouse_enter_sound() const;
-	void set_mouse_exit_sound(const Ref<AudioStream> &p_stream);
-	Ref<AudioStream> get_mouse_exit_sound() const;
-	void set_button_down_sound(const Ref<AudioStream> &p_stream);
-	Ref<AudioStream> get_button_down_sound() const;
-	void set_button_up_sound(const Ref<AudioStream> &p_stream);
-	Ref<AudioStream> get_button_up_sound() const;
-	void set_sound_bus(const StringName &p_bus);
-	StringName get_sound_bus() const;
-	void set_sound_volume_db(float p_volume);
-	float get_sound_volume_db() const;
 	void set_hover_lift(float p_pixels);
 	float get_hover_lift() const;
 
 	RichButton();
+	~RichButton();
 };
