@@ -37,9 +37,10 @@ under `assets/button/`, with the same eight-pixel nine-slice margins. RichButton
 inherits these styles. Disabled and focus styles retain the engine defaults.
 Its styleboxes, colors, font sizes, and margins are compiled into native resources
 before the module builds. Unspecified controls keep their standard Godot styles.
-Project themes and per-control overrides retain their normal precedence. The
-editor uses its own theme with the normal engine fallback; edited game scenes
-and running games use the Possessions defaults. The project manager is unchanged.
+Possessions defaults sit between the project theme and the stock Godot theme.
+Assign `ThemeDB.GetDefaultTheme()` to a panel in C# to use the stock styles on
+that panel and its descendants. Missing items can still fall back to Possessions.
+The 2D editor's Project theme preview also uses the Possessions layer.
 
 Open `examples/demo/theme_preview.tscn` in the fork editor and press F6 to see the
 controls without assigning any Theme resource. To change the built-in styles,

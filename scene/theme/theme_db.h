@@ -77,6 +77,7 @@ class ThemeDB : public Object {
 	// Global Theme resources used by the default theme context.
 
 	Ref<Theme> default_theme;
+	Ref<Theme> possessions_theme;
 	Ref<Theme> project_theme;
 
 	// Universal default values, final fallback for every theme.
@@ -136,6 +137,7 @@ public:
 
 	void set_default_theme(const Ref<Theme> &p_default);
 	Ref<Theme> get_default_theme();
+	Ref<Theme> get_possessions_theme() const;
 
 	void set_project_theme(const Ref<Theme> &p_project_default);
 	Ref<Theme> get_project_theme();

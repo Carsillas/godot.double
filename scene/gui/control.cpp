@@ -556,6 +556,10 @@ void Control::_validate_property(PropertyInfo &p_property) const {
 		List<StringName> names;
 
 		ThemeDB::get_singleton()->get_default_theme()->get_type_variation_list(get_class_name(), &names);
+		const Ref<Theme> possessions_theme = ThemeDB::get_singleton()->get_possessions_theme();
+		if (possessions_theme.is_valid()) {
+			possessions_theme->get_type_variation_list(get_class_name(), &names);
+		}
 
 		// Iterate to find all themes.
 		Control *tmp_control = Object::cast_to<Control>(get_parent());

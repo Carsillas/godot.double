@@ -95,7 +95,8 @@ void ThemeDB::initialize_theme() {
 	if (RenderingServer::get_singleton()) {
 		make_default_theme(default_theme_scale, project_font, font_subpixel_positioning, font_hinting, font_antialiasing, font_msdf, font_generate_mipmaps);
 #ifdef MODULE_SHARED_TEXTURES_ENABLED
-		apply_possessions_theme(get_default_theme());
+		possessions_theme.instantiate();
+		apply_possessions_theme(possessions_theme);
 #endif
 	}
 
@@ -117,6 +118,7 @@ void ThemeDB::finalize_theme() {
 
 	_finalize_theme_contexts();
 	default_theme.unref();
+	possessions_theme.unref();
 
 	fallback_font.unref();
 	fallback_icon.unref();
@@ -131,6 +133,10 @@ void ThemeDB::set_default_theme(const Ref<Theme> &p_default) {
 
 Ref<Theme> ThemeDB::get_default_theme() {
 	return default_theme;
+}
+
+Ref<Theme> ThemeDB::get_possessions_theme() const {
+	return possessions_theme;
 }
 
 void ThemeDB::set_project_theme(const Ref<Theme> &p_project_default) {
@@ -305,6 +311,9 @@ void ThemeDB::_init_default_theme_context() {
 	themes.push_back(project_theme);
 #endif
 
+	if (possessions_theme.is_valid()) {
+		themes.push_back(possessions_theme);
+	}
 	themes.push_back(default_theme);
 	default_theme_context->set_themes(themes);
 }
@@ -455,6 +464,7 @@ void ThemeDB::regenerate_debug_icons(float p_scale) {
 
 void ThemeDB::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_default_theme"), &ThemeDB::get_default_theme);
+	ClassDB::bind_method(D_METHOD("get_possessions_theme"), &ThemeDB::get_possessions_theme);
 	ClassDB::bind_method(D_METHOD("get_project_theme"), &ThemeDB::get_project_theme);
 
 	ClassDB::bind_method(D_METHOD("set_fallback_base_scale", "base_scale"), &ThemeDB::set_fallback_base_scale);
@@ -504,6 +514,7 @@ ThemeDB::~ThemeDB() {
 	_finalize_theme_contexts();
 
 	default_theme.unref();
+	possessions_theme.unref();
 	project_theme.unref();
 
 	fallback_font.unref();

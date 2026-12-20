@@ -528,3 +528,5 @@
 
 /modules/shared_sounds/                       @Carsillas
 /modules/shared_textures/                     @Carsillas
+/modules/shared_sounds/tests/                 @godotengine/tests @Carsillas
+/modules/shared_textures/tests/               @godotengine/tests @Carsillas

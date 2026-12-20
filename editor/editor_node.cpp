@@ -862,6 +862,7 @@ void EditorNode::update_preview_themes(int p_mode) {
 	switch (p_mode) {
 		case CanvasItemEditor::THEME_PREVIEW_PROJECT:
 			preview_themes.push_back(ThemeDB::get_singleton()->get_project_theme());
+			preview_themes.push_back(ThemeDB::get_singleton()->get_possessions_theme());
 			break;
 
 		case CanvasItemEditor::THEME_PREVIEW_EDITOR:

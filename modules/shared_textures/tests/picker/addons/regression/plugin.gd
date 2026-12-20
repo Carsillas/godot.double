@@ -28,7 +28,8 @@ func run() -> void:
 	await get_tree().process_frame
 	check(EditorInterface.get_base_control().get_theme_stylebox("normal", "LineEdit") is StyleBoxFlat, "Editor UI retains its own styles")
 	check(EditorInterface.get_base_control().get_theme_stylebox("normal", "Button") is StyleBoxFlat, "Editor buttons retain their own styles")
-	check(ThemeDB.get_default_theme().get_stylebox("normal", "LineEdit") is StyleBoxTexture, "Game default theme uses the imported styles")
+	check(ThemeDB.get_default_theme().get_stylebox("normal", "LineEdit") is StyleBoxFlat, "ThemeDB returns the stock theme")
+	check(ThemeDB.get_possessions_theme().get_stylebox("normal", "LineEdit") is StyleBoxTexture, "Possessions theme contains the imported styles")
 	for control in [Button.new(), RichButton.new(), Label.new()]:
 		for property in control.get_property_list():
 			if property.name == "theme_type_variation":

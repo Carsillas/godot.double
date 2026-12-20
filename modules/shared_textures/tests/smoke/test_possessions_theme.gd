@@ -18,7 +18,9 @@ func _initialize() -> void:
 
 
 func run() -> void:
-	var theme := ThemeDB.get_default_theme()
+	var theme := ThemeDB.get_possessions_theme()
+	var stock := ThemeDB.get_default_theme()
+	check(theme != stock, "Possessions and stock are separate resources")
 	var source := ProjectSettings.globalize_path("res://").path_join("../../theme/PossessionsTheme.tres").simplify_path()
 	var text := FileAccess.get_file_as_string(source)
 	check(not text.is_empty(), "Theme source is available for comparison")
@@ -64,12 +66,21 @@ func run() -> void:
 				else:
 					check(actual == str_to_var(value), key + " matches source")
 	check(not ThemeDB.fallback_font.get_font_name().contains("Compass"), "Game-only font is not embedded")
-	check(theme.get_font("font", "Button") == ThemeDB.fallback_font, "Standard fallback font is preserved")
-	check(theme.get_stylebox("disabled", "Button") is StyleBoxFlat, "Unspecified disabled style retains its standard appearance")
+	check(stock.get_font("font", "Button") == ThemeDB.fallback_font, "Standard fallback font is preserved")
 	var button := Button.new()
 	var rich := RichButton.new()
 	root.add_child(button)
 	root.add_child(rich)
+	check(button.get_theme_stylebox("disabled") == stock.get_stylebox("disabled", "Button"), "Unspecified styles fall back to stock")
+	var panel := Panel.new()
+	panel.theme = stock
+	var stock_button := Button.new()
+	panel.add_child(stock_button)
+	root.add_child(panel)
+	check(panel.get_theme_stylebox("panel") == stock.get_stylebox("panel", "Panel"), "Panel uses its explicitly assigned stock theme")
+	check(stock_button.get_theme_stylebox("normal") == stock.get_stylebox("normal", "Button"), "Child inherits explicitly assigned stock theme")
+	check(stock_button.get_theme_stylebox("normal") != button.get_theme_stylebox("normal"), "Stock panel leaves other buttons on the Possessions theme")
+	panel.free()
 	for state in ["normal", "pressed", "hover"]:
 		var expected_style := theme.get_stylebox(state, "Button")
 		check(button.get_theme_stylebox(state) == expected_style, "Button inherits " + state)

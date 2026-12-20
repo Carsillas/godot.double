@@ -30,7 +30,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install SCons
-        run: python -m pip install scons==4.10.1
+        run: python -m pip install scons==4.10.1 zstandard
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
