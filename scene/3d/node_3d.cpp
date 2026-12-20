@@ -271,6 +271,13 @@ void Node3D::_notification(int p_what) {
 			data.inside_world = false;
 		} break;
 
+		case NOTIFICATION_LOCAL_TRANSFORM_CHANGED: {
+			ERR_THREAD_GUARD;
+			if (data.notify_local_transform && !data.ignore_notification) {
+				emit_signal(SNAME("local_transform_changed"));
+			}
+		} break;
+
 		case NOTIFICATION_TRANSFORM_CHANGED: {
 			ERR_THREAD_GUARD;
 
@@ -1536,6 +1543,7 @@ void Node3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "visible"), "set_visible", "is_visible");
 	ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "visibility_parent", PROPERTY_HINT_NODE_PATH_VALID_TYPES, "GeometryInstance3D"), "set_visibility_parent", "get_visibility_parent");
 
+	ADD_SIGNAL(MethodInfo("local_transform_changed"));
 	ADD_SIGNAL(MethodInfo("visibility_changed"));
 }
 

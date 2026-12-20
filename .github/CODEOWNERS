@@ -530,3 +530,4 @@
 /modules/shared_textures/                     @Carsillas
 /modules/shared_sounds/tests/                 @godotengine/tests @Carsillas
 /modules/shared_textures/tests/               @godotengine/tests @Carsillas
+/modules/mono/tests/test_fork_packages.py      @godotengine/dotnet @godotengine/buildsystem @godotengine/tests @Carsillas

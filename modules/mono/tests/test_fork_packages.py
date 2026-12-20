@@ -112,6 +112,33 @@ public partial class Smoke : Node
         new RichButton().Free();
         new ItemIconDisplay().Free();
         new FramedMarginContainer().Free();
+        var parent = new Node3D();
+        var target = new Node3D();
+        AddChild(parent);
+        parent.AddChild(target);
+        int changes = 0;
+        Vector3 observedPosition = default;
+        void Observe()
+        {
+            changes++;
+            observedPosition = target.Position;
+        }
+        target.LocalTransformChanged += Observe;
+        target.Position = Vector3.One;
+        if (changes != 0) throw new Exception("Local transform signal requires opt-in");
+        target.SetNotifyLocalTransform(true);
+        target.Position = Vector3.Right;
+        if (changes != 1 || observedPosition != Vector3.Right)
+            throw new Exception("Local transform signal did not expose the updated position");
+        target.Rotation = new Vector3(0, 0.5, 0);
+        target.Scale = Vector3.One * 2;
+        parent.Position = Vector3.Up;
+        if (changes != 3) throw new Exception("Local transform signal must include local rotation and scale only");
+        target.SetNotifyLocalTransform(false);
+        target.Position = Vector3.Zero;
+        if (changes != 3) throw new Exception("Local transform signal did not stop after opt-out");
+        target.LocalTransformChanged -= Observe;
+        parent.QueueFree();
         GD.Print("Fork .NET package smoke: passed");
         GetTree().Quit();
     }

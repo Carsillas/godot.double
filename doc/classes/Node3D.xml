@@ -223,7 +223,7 @@
 			<return type="void" />
 			<param index="0" name="enable" type="bool" />
 			<description>
-				If [code]true[/code], the node will receive [constant NOTIFICATION_LOCAL_TRANSFORM_CHANGED] whenever [member transform] changes.
+				If [code]true[/code], the node will receive [constant NOTIFICATION_LOCAL_TRANSFORM_CHANGED] and emit [signal local_transform_changed] whenever [member transform] changes.
 				[b]Note:[/b] Some 3D nodes such as [CSGShape3D] or [CollisionShape3D] automatically enable this to function correctly.
 			</description>
 		</method>
@@ -362,6 +362,11 @@
 		</member>
 	</members>
 	<signals>
+		<signal name="local_transform_changed">
+			<description>
+				Emitted synchronously when this node's local [member transform] changes, if enabled with [method set_notify_local_transform]. Moving an ancestor does not emit this signal. Assigning multiple transform properties can emit the signal more than once.
+			</description>
+		</signal>
 		<signal name="visibility_changed">
 			<description>
 				Emitted when this node's visibility changes (see [member visible] and [method is_visible_in_tree]).
