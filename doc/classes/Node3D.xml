@@ -364,7 +364,7 @@
 	<signals>
 		<signal name="local_transform_changed">
 			<description>
-				Emitted synchronously when this node's local [member transform] changes, if enabled with [method set_notify_local_transform]. Moving an ancestor does not emit this signal. Assigning multiple transform properties can emit the signal more than once.
+				Emitted synchronously when this node's local [member transform] changes, if enabled with [method set_notify_local_transform]. Moving an ancestor does not emit this signal. Assigning multiple transform properties can emit the signal more than once. A [RigidBody3D] can emit this signal during physics synchronization. Defer changes to the physics state from a handler.
 			</description>
 		</signal>
 		<signal name="visibility_changed">

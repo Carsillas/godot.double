@@ -99,7 +99,7 @@ public partial class Smoke : Node
 {
     [Export] public int ProbeCount { get; set; } = 7;
 
-    public override void _Ready()
+    public override async void _Ready()
     {
         // This constructor requires the fork SDK's double-precision default.
         var vector = new Vector2(1.25d, 2.5d);
@@ -139,6 +139,20 @@ public partial class Smoke : Node
         if (changes != 3) throw new Exception("Local transform signal did not stop after opt-out");
         target.LocalTransformChanged -= Observe;
         parent.QueueFree();
+        var body = new RigidBody3D();
+        body.AddChild(new CollisionShape3D { Shape = new BoxShape3D() });
+        AddChild(body);
+        body.SetNotifyLocalTransform(true);
+        bool sawPhysicsMotion = false;
+        body.LocalTransformChanged += () => sawPhysicsMotion |= body.Position.Y < 0;
+        for (int frame = 0; frame < 30 && !sawPhysicsMotion; frame++)
+            await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+        if (!sawPhysicsMotion)
+        {
+            GD.PushError("Local transform signal missed simulated rigid body motion");
+            GetTree().Quit(1);
+            return;
+        }
         GD.Print("Fork .NET package smoke: passed");
         GetTree().Quit();
     }

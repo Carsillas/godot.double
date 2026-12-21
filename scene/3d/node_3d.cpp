@@ -273,7 +273,9 @@ void Node3D::_notification(int p_what) {
 
 		case NOTIFICATION_LOCAL_TRANSFORM_CHANGED: {
 			ERR_THREAD_GUARD;
-			if (data.notify_local_transform && !data.ignore_notification) {
+			// Physics sync suppresses the global notification but still sends the local one.
+			if (data.notify_local_transform) {
+				// TODO: Prevent recursive signal delivery when a listener changes the transform.
 				emit_signal(SNAME("local_transform_changed"));
 			}
 		} break;
